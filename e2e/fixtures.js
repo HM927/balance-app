@@ -26,7 +26,12 @@ export const test = base.extend({
             });
             await route.fulfill({ response });
         });
-        await use(page);
+        try {
+            await use(page);
+        } finally {
+            // 転送中の応答を返し終えてから、ページ・通信コンテキストを破棄する。
+            await page.unrouteAll({ behavior: "wait" });
+        }
     }
 });
 

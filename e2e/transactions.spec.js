@@ -17,6 +17,9 @@ await expect(page.locator("#baseDateDisplay")).toHaveText("2026-11-10");
 
 await nav.getByRole("button", { name: "収支管理", exact: true }).click();
 
+await page.locator("#openTransactionFormButton").click();
+await expect(page.locator("#transactionFormPanel")).toBeVisible();
+
 await page.locator("#transactionType").selectOption("income");
 await page.locator("#transactionDate").fill("2026-11-11");
 await page.locator("#transactionAmount").fill("3000");
@@ -24,6 +27,8 @@ await page.locator("#transactionMemo").fill("給料");
 await page.locator("#addTransactionButton").click();
 await expect(page.locator("#transactionCount")).toHaveText("1件");
 
+await page.locator("#openTransactionFormButton").click();
+await expect(page.locator("#transactionFormPanel")).toBeVisible();
 await page.locator("#transactionType").selectOption("expense");
 await page.locator("#transactionDate").fill("2026-11-12");
 await page.locator("#transactionAmount").fill("2000");

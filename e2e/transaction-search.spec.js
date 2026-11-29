@@ -70,6 +70,8 @@ test("追加・削除後も種別と検索語を維持する", async ({ page }) 
     await page.getByLabel("メモを検索").fill("食費");
     await expect(memos).toHaveText(["食費"]);
 
+    await page.locator("#openTransactionFormButton").click();
+    await expect(page.locator("#transactionFormPanel")).toBeVisible();
     await page.locator("#transactionType").selectOption("expense");
     await page.locator("#transactionDate").fill("2026-11-14");
     await page.locator("#transactionAmount").fill("800");
@@ -78,7 +80,11 @@ test("追加・削除後も種別と検索語を維持する", async ({ page }) 
     await expect(memos).toHaveText(["食費", "追加の食費"]);
 
     // 条件に合わない収入も保存されるが、検索結果には混ざらない。
+    await page.locator("#openTransactionFormButton").click();
+    await expect(page.locator("#transactionFormPanel")).toBeVisible();
     await page.locator("#transactionType").selectOption("income");
+    await page.locator("#transactionDate").fill("2026-11-14");
+    await page.locator("#transactionAmount").fill("800");
     await page.locator("#transactionMemo").fill("食費の返金");
     const added = page.waitForResponse(response =>
         response.request().method() === "POST" && new URL(response.url()).pathname === "/transactions"
