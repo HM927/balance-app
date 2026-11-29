@@ -67,6 +67,26 @@ public class TransactionRepository {
         );
     }
 
+    public int update(long id, TransactionRequest request) {
+        String sql = """
+        UPDATE transactions
+        SET type = ?,
+            amount = ?,
+            transaction_date = ?,
+            memo = ?
+        WHERE id = ?
+        """;
+
+        return jdbcTemplate.update(
+            sql,
+            request.type(),
+            request.amount(),
+            Date.valueOf(request.date()),
+            request.memo(),
+            id
+        );
+    }
+
     public int deleteByID(long id) {
         String sql = "DELETE FROM transactions WHERE id = ?";
 

@@ -37,8 +37,9 @@
                 <div><p class="eyebrow">TRANSACTIONS</p><h2 id="transactions-heading">収支管理</h2></div>
             </div>
             <div class="management-layout">
-                <section class="card transaction-form-card" aria-labelledby="transaction-form-heading">
+                <section id="transactionFormPanel" class="card transaction-form-card" aria-labelledby="transaction-form-heading" hidden>
                     <h3 id="transaction-form-heading">収支を追加</h3>
+                    <button type="button" id="cancelTransactionButton" class="secondary-button">キャンセル</button>
                     <div class="form-fields">
                         <div><label for="transactionType">種別</label><select id="transactionType"><option value="income">収入</option><option value="expense">支出</option></select></div>
                         <div><label for="transactionDate">日付</label><input id="transactionDate" type="date"></div>
@@ -49,6 +50,7 @@
                 </section>
 
                 <section class="card transaction-list-card" aria-labelledby="transaction-list-heading">
+                    <button type="button" id="openTransactionFormButton" class="primary-button open-form-button" aria-controls="transactionFormPanel">+収支を追加</button>
                     <div class="card-heading"><h3 id="transaction-list-heading">収支一覧</h3></div>
                     <div class="transaction-type-tabs" role="group" aria-label="収支の種別">
                         <button type="button" data-type="" aria-pressed="true">

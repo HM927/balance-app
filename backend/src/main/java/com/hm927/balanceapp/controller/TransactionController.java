@@ -38,10 +38,22 @@ public class TransactionController {
     public ResponseEntity<Void> deleteTransaction(@PathVariable("id") long id) {
         int deletedcount = transactionRepository.deleteByID(id);
 
-    if (deletedcount == 0) {
-        return ResponseEntity.notFound().build();
+        if (deletedcount == 0) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.noContent().build();
     }
 
-    return ResponseEntity.noContent().build();
+    @PutMapping("/transactions/{id}")
+    public ResponseEntity<Void> updateTransaction(
+        @PathVariable("id") long id,
+        @RequestBody TransactionRequest request
+        ) {
+            if (transactionRepository.update(id, request) == 0) {
+                return ResponseEntity.notFound().build();
+            }
+
+            return ResponseEntity.noContent().build();
     }
 }

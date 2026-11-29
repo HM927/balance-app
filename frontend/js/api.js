@@ -38,6 +38,29 @@ export async function addTransaction(transaction) {
     }
 }
 
+export async function updateTransaction(id, transaction) {
+    const response = await fetch(`http://localhost:8080/transactions/${id}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            type: transaction.type,
+            amount: transaction.amount,
+            date: transaction.date,
+            memo: transaction.memo,
+        }),
+    });
+
+    if (response.status === 404) {
+        throw new Error("対象の収支が見つかりません");
+    }
+
+    if (!response.ok) {
+        throw new Error("収支の編集に失敗しました");
+    }
+}
+
 export async function deleteTransaction(id) {
     const response = await fetch(`http://localhost:8080/transactions/${id}`, 
     { method: "DELETE" }

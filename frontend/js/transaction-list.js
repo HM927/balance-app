@@ -1,5 +1,6 @@
 import { deleteTransaction, fetchTransactions } from "./api.js";
 import { showTransactions } from "./view.js";
+import { openEditTransaction } from "./transaction-editor.js";
 
 const searchConditions = {
     type: "",
@@ -16,9 +17,13 @@ export async function refreshTransactionList() {
         return;
     }
 
-    showTransactions(transactions, async id => {
-        await deleteTransaction(id);
-        await refreshTransactionList();
+    showTransactions(transactions, {
+        onEdit: openEditTransaction,
+
+        onDelete: async id => {
+            await deleteTransaction(id);
+            await refreshTransactionList();
+        }
     });
 }
 

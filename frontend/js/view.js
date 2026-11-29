@@ -50,7 +50,7 @@ export function showSelectedTransactions(transactions) {
         });
 }
 
-export function showTransactions(transactions, onDelete) {
+export function showTransactions(transactions, {onDelete, onEdit}) {
     const list = document.getElementById("transactionList");
     const count = document.getElementById("transactionCount");
     const emptyMessage = document.getElementById("transactionEmptyMessage");
@@ -69,7 +69,17 @@ export function showTransactions(transactions, onDelete) {
             await onDelete(transaction.id);
         });
 
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.textContent = "編集";
+        editButton.classList.add("edit-button");
+
+        editButton.addEventListener("click", async () => {
+            await onEdit(transaction);
+        });
+
         listItem.appendChild(deleteButton);
+        listItem.appendChild(editButton);
         list.appendChild(listItem);
     });
 
