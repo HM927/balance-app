@@ -31,6 +31,7 @@
 }
 .bottom-nav svg { width: 23px; height: 23px; }
 .bottom-nav button:hover { background: #f3f5fb; }
+.bottom-nav button[aria-current="true"],
 body:has(#calendar-page:not([hidden])) .bottom-nav [data-page="calendar-page"],
 body:has(#transactions-page:not([hidden])) .bottom-nav [data-page="transactions-page"],
 body:has(#settings-page:not([hidden])) .bottom-nav [data-page="settings-page"] { color: var(--primary-dark); background: #edf1ff; }

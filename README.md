@@ -21,7 +21,7 @@
 
 | 区分 | 技術 |
 |---|---|
-| フロントエンド | HTML・CSS・Vanilla JavaScript（ES Modules） |
+| フロントエンド | React・TypeScript・HTML・CSS |
 | 開発サーバー・ビルド | Vite |
 | カレンダー | FullCalendar |
 | バックエンド | Java 21・Spring Boot・Spring MVC |
@@ -36,14 +36,15 @@
 
 ```text
 ブラウザ
-  HTML / index.js / transaction-editor.js / transaction-list.js / calendar.js
-    ↓ api.jsからHTTP通信
+  index.html → src/main.tsx → App.tsx → 各画面
+    ↓ src/api/からHTTP通信
 Spring Boot
   Controller → Repository → JdbcTemplate
     ↓ SQL
 PostgreSQL
 ```
 
+`App.tsx` が表示中の画面を管理します。画面を切り替えても、収支管理の検索条件や入力中の内容は保持されます。
 検索・種別による絞り込みはバックエンドで実行します。
 残高計算と日別一覧の抽出は現在フロントエンドで行い、検索条件なしで取得した全収支を使います。
 収支管理画面の検索条件は、残高計算に影響しません。
@@ -54,17 +55,16 @@ PostgreSQL
 - 「＋収支を追加」を押すとフォームが開きます。PCでは左にフォーム、右に一覧を表示し、狭い画面では縦に並べます。
 - 各収支の「編集」を押すと、同じフォームに現在値を表示します。
 - フォームの保存ボタンは、追加時にはPOST、編集時には対象IDへのPUTを送信します。編集で収支IDや件数は増えません。
-- キャンセルはフォームを閉じ、DBの値を変更しません。
+- 保存に成功するとフォームを閉じます。保存に失敗したときは画面にエラーを表示します。
+- 未保存の変更がある状態でキャンセルしたり別の収支の編集を始めたりすると、変更を破棄するか確認します。
 - 一覧の種別・メモ検索は、追加・編集・削除後も維持します。編集で条件に一致しなくなった収支は、検索結果から外れます。
 - カレンダーで再度日付を選ぶと、変更後のデータから残高・日別一覧を表示します。
-
-現時点では、保存成功後もフォームは開いたままです。キャンセル時の入力リセット、未保存変更の破棄確認、通信エラーの画面表示は今後の改善対象です。
 
 ## ローカルでの起動
 
 ### 必要な環境
 
-- Node.js・npm
+- Node.js 20.19以降の20系、または22.12以降とnpm
 - Java 21
 - PostgreSQLのサーバーと`psql`
 - E2Eテストには、さらに`initdb`・`pg_ctl`とPlaywrightのブラウザ
@@ -149,6 +149,12 @@ npx vite frontend --port 5173 --strictPort
 設定画面で基準情報を保存し、収支を登録してからカレンダーの日付を選択します。
 サーバーの停止は、それぞれのターミナルで`Ctrl+C`です。
 
+本番用のフロントエンドをビルドすると、`frontend/dist/`に出力されます。
+
+```bash
+npx vite build frontend
+```
+
 ## REST API
 
 | メソッド | パス | 処理 |
@@ -197,17 +203,20 @@ npx vite frontend --port 5173 --strictPort
 ```text
 frontend/
   index.html
+  vite.config.ts              ViteとReactの設定
+  tsconfig.json               TypeScriptの設定
   css/                       見た目・画面ナビゲーションのスタイル
   js/
-    index.js                 基準情報・一覧の初期化
-    transaction-editor.js    共通フォームの開閉・追加・編集・保存
-    transaction-list.js      検索条件・一覧の再取得・削除
-    view.js                  収支や残高のDOM表示
-    api.js                   バックエンドへのHTTP通信
-    calendar.js              カレンダーの日付選択
     balance.js               残高計算
-    transactions.js          日別抽出などのデータ処理
-    navigation.js            3画面の切り替え
+    balance.d.ts             残高計算の型定義
+  src/
+    main.tsx                 Reactの起動
+    App.tsx                  ナビゲーションと3画面の切り替え
+    pages/                   カレンダー・収支管理・設定
+    components/              フォーム・収支一覧・カレンダーなど
+    hooks/                   基準情報と収支の取得・更新
+    api/                     バックエンドへのHTTP通信
+    types/                   基準情報と収支の型
 backend/
   src/main/java/com/hm927/balanceapp/
     controller/              HTTPリクエスト・レスポンス
@@ -224,6 +233,9 @@ scripts/                     一時DB・テスト用バックエンドの起動
 ```bash
 # 残高計算の単体テスト
 npm test
+
+# TypeScriptの型チェック
+npx tsc -p frontend/tsconfig.json
 
 # 初回のみ、Playwrightのブラウザを準備
 npx playwright install
@@ -249,4 +261,4 @@ E2E実行時は、一時PostgreSQLと18080番のテスト用Spring Bootを自動
 
 現在はユーザー認証・ユーザーごとのデータ分離がなく、基準情報は固定IDの1件で管理します。
 今後は、フォームの状態管理・入力検証の改善、日付・金額範囲のフィルター、定期収支の設計・実装を検討しています。
-React・TypeScriptへの移行やデプロイも今後の検討事項です。
+デプロイも今後の検討事項です。
