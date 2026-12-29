@@ -1,7 +1,8 @@
 import type { BaseInfo } from "../types/baseInfo";
+import { API_BASE_URL } from "./config";
 
 export async function fetchBaseInfo(): Promise<BaseInfo | null> {
-    const response = await fetch("http://localhost:8080/base-info");
+    const response = await fetch(`${API_BASE_URL}/base-info`);
 
     if (response.status === 404) {
         return null
@@ -15,7 +16,7 @@ export async function fetchBaseInfo(): Promise<BaseInfo | null> {
 }
 
 export async function saveBaseInfo(values: BaseInfo): Promise<void> {
-    const response = await fetch("http://localhost:8080/base-info", {
+    const response = await fetch(`${API_BASE_URL}/base-info`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json",
