@@ -1,4 +1,5 @@
 import type { Transaction, TransactionInput } from "../types/transaction";
+import { API_BASE_URL } from "./config";
 
 type SearchConditions = {
     type?: "income" | "expense" | "";
@@ -18,7 +19,7 @@ export async function fetchTransactions(
         params.set("keyword", conditions.keyword);
     }
 
-    const response = await fetch(`http://localhost:8080/transactions?${params.toString()}`);
+    const response = await fetch(`${API_BASE_URL}/transactions?${params.toString()}`);
 
     if (!response.ok) {
         throw new Error("収支の取得に失敗しました");
@@ -29,7 +30,7 @@ export async function fetchTransactions(
 
 export async function deleteTransaction(id: number) {
     const response = await fetch(
-        `http://localhost:8080/transactions/${id}`,
+        `${API_BASE_URL}/transactions/${id}`,
         { method: "DELETE"},
     );
 
@@ -46,7 +47,7 @@ export async function addTransaction(
     values: TransactionInput,
 ): Promise<void> {
     const response = await fetch(
-        "http://localhost:8080/transactions",
+        `${API_BASE_URL}/transactions`,
         {
             method: "POST",
             headers: {
@@ -66,7 +67,7 @@ export async function updateTransaction(
     values: TransactionInput,
 ): Promise<void> {
     const response = await fetch(
-        `http://localhost:8080/transactions/${id}`,
+        `${API_BASE_URL}/transactions/${id}`,
         {
             method: "PUT",
             headers: {

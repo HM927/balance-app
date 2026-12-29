@@ -13,7 +13,7 @@ import com.hm927.balanceapp.repository.TransactionRepository;
 
 
 @RestController
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = "${CORS_ALLOWED_ORIGIN:http://localhost:5173}")
 public class TransactionController {
     private final TransactionRepository transactionRepository;
 

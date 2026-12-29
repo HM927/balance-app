@@ -11,7 +11,7 @@ import com.hm927.balanceapp.model.Balance;
 import com.hm927.balanceapp.repository.BaseInfoRepository;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = "${CORS_ALLOWED_ORIGIN:http://localhost:5173}")
 public class BaseInfoController {
     private final BaseInfoRepository baseInfoRepository;
 
